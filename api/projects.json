@@ -1,0 +1,61 @@
+{
+  "name": "Chinmay Shinde",
+  "role": "Backend Software Engineer",
+  "location": "Mumbai, India",
+  "source": "https://chinmay091.github.io/data/portfolio.json",
+  "projects": [
+    {
+      "slug": "knowledge-platform",
+      "name": "Knowledge Platform: AI-Powered RAG System",
+      "description": "Agentic RAG platform with source citations over a 100k+ chunk document corpus.",
+      "repo": "https://github.com/chinmay091/AI-powered-knowledge-platform",
+      "stack": ["Python", "Django REST", "Gemini 2.5 Flash", "Qdrant", "PostgreSQL", "Celery", "MinIO"],
+      "metrics": [
+        "Hybrid retrieval: Qdrant vector (~25ms) + PostgreSQL FTS (~6ms) via Reciprocal Rank Fusion, sub-30ms across 100k+ chunks",
+        "5-stage async Celery ingestion: 1,100+ embeddings/sec, 5.4 files/sec across Docx, PDF, CSV",
+        "Agentic answers with per-claim source citations"
+      ],
+      "pipeline": "Client -> Django REST -> Gemini 2.5 Flash agent -> Hybrid retrieval (Qdrant + Postgres FTS, RRF) -> Celery ingest -> MinIO/Qdrant/Postgres"
+    },
+    {
+      "slug": "symlinks",
+      "name": "Symlinks",
+      "description": "Concurrent file-automation engine monitoring directories and routing files via extension, glob, regex, and size rules.",
+      "repo": "https://github.com/chinmay091/Symlinks",
+      "stack": ["Go", "SQLite", "WebSockets", "REST APIs", "Windows Services"],
+      "metrics": [
+        "18 MB standalone Windows executable",
+        "4-stage Go channel pipeline with SHA-256 verification",
+        "4 conflict-resolution modes + dry-run execution",
+        "SQLite audit logging, hot config reloads, Windows Service lifecycle"
+      ],
+      "pipeline": "fsnotify watcher -> 4-stage channel pipeline (Match -> Transform -> Execute -> Notify; Execute = move/copy+SHA-256/4 conflict modes) -> SQLite audit | REST + WebSocket dashboard | Windows Service"
+    },
+    {
+      "slug": "viaggio",
+      "name": "Viaggio - Geospatial Discovery & Data Ingestion Platform",
+      "description": "Geospatial discovery backend on PostGIS and Uber H3 hex indexing with retry-safe idempotent ingestion.",
+      "repo": "https://github.com/chinmay091/Viaggio",
+      "stack": ["Python", "Django", "PostGIS", "Redis", "Uber H3", "Docker"],
+      "metrics": [
+        "Index-validated for 100K+ places, 5K-row scale-tested upserts",
+        "Retry-safe idempotent pipelines for place, weather, air-quality data",
+        "250 automated tests covering concurrency and duplicate execution"
+      ],
+      "pipeline": "Ingest workers -> idempotent upserts -> Postgres/PostGIS + H3 index -> Django discovery APIs (Docker)"
+    },
+    {
+      "slug": "expenseease",
+      "name": "ExpenseEase - AI Personal Finance Assistant",
+      "description": "Personal finance platform unifying SMS, Gmail, and OCR receipt scans into automated budgets.",
+      "repo": "https://github.com/chinmay091/ExpenseEase",
+      "stack": ["React Native", "Node.js", "Express", "PostgreSQL", "Redis", "BullMQ", "ONNX", "DistilBERT"],
+      "metrics": [
+        "SMS + Gmail APIs + Tesseract.js OCR with same-day duplicate detection",
+        "Automated budgets from 6-month trends using EWMA and volatility buffers",
+        "JWT token rotation, Redis caching, BullMQ workers, PG connection pooling"
+      ],
+      "pipeline": "React Native -> Node/Express (JWT) -> BullMQ (dedupe -> DistilBERT classify -> EWMA budgets) -> Postgres + Redis"
+    }
+  ]
+}

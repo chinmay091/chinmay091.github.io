@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinmay Shinde — Backend Software Engineer</title>
+  <meta name="description" content="Portfolio of Chinmay Shinde, Backend Software Engineer. Event-driven systems, serverless workflows, data pipelines, applied AI and RAG." />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='10'%20fill='%230c0a08'/%3E%3Crect%20x='2'%20y='2'%20width='60'%20height='60'%20rx='8'%20fill='none'%20stroke='%232e2112'%20stroke-width='3'/%3E%3Ctext%20x='32'%20y='43'%20font-family='monospace'%20font-size='30'%20font-weight='700'%20fill='%23ff9e1b'%20text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chinmay Shinde — Backend Software Engineer" />
+  <meta property="og:description" content="Event-driven systems, serverless workflows, data pipelines, applied AI and RAG. Open to work — Mumbai, India." />
+  <meta property="og:url" content="https://chinmay091.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0c0a08" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <canvas id="matrix-canvas" hidden aria-hidden="true"></canvas>
+
+  <main id="terminal-view" class="terminal" aria-label="Terminal portfolio">
+    <div class="term-topbar">
+      <div class="tb-left">Mumbai, IN</div>
+      <div class="tb-center">chinmay091.github.io</div>
+      <div class="tb-right">
+        <span id="term-clock" class="tb-clock" aria-hidden="true">--:--:--</span>
+        <button id="fs-btn" class="tb-btn" type="button" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button>
+      </div>
+    </div>
+    <div class="term-chips" id="term-chips" aria-label="Quick commands"></div>
+    <div class="term-scroll" id="term-scroll">
+      <div class="term-output" id="term-output" aria-live="polite"></div>
+      <div class="term-prompt-line">
+        <span class="term-prompt">visitor@chinmay:~$</span>
+        <input
+          id="term-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="Terminal input"
+          placeholder="type 'help' and press enter"
+        />
+      </div>
+    </div>
+    <div class="term-bottombar">
+      <button id="reset-btn" class="tb-btn" type="button">⏻ reset</button>
+      <div class="bb-right">© 2026 Chinmay Shinde · Tab autocomplete · ↑/↓ history · Ctrl+L clear</div>
+    </div>
+  </main>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
