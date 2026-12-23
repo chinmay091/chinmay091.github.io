@@ -1,5 +1,6 @@
 import { demos } from "./demos.mjs";
 import { GROUNDS, PALETTE } from "./js/palette.js";
+import { slug, words } from "./words.mjs";
 
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
@@ -8,7 +9,6 @@ const short = (url) => url.replace(/^https:\/\/(www\.)?/, "");
 const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
 const list = (items) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const given = (...parts) => parts.filter(Boolean).join(", ");
 const count = (n) => COUNT[n] ?? String(n);
 
@@ -115,16 +115,9 @@ export function page({ site, profile, treks }) {
     taken.add(id);
     return id;
   };
-  // Words filed under a company belong to the first job there. A later one can have its own under "Company, Role".
-  const { jobs } = site.work;
-  const experience = profile.experience.map((entry, i, all) => ({
-    entry, id: address(entry.company),
-    own: jobs[`${entry.company}, ${entry.role}`] ?? (all.findLastIndex((e) => e.company === entry.company) === i ? jobs[entry.company] : undefined),
-  }));
-  const projects = profile.projects.map((p) => {
-    const entry = { ...p, slug: slug(p.slug) };
-    return { entry, id: address(entry.slug), own: site.projects.each[entry.slug] };
-  });
+  const all = words({ site, profile });
+  const experience = all.experience.map((e) => ({ ...e, id: address(e.name) }));
+  const projects = all.projects.map((p) => ({ ...p, id: address(p.entry.slug) }));
   const lead = (text, items) => text.replace("{count}", count(items.length));
   const played = projects.filter((p) => p.entry.slug in demos).length;
   const play = !played ? "" : played === projects.length ? " Each one has a small demo you can try." : ` ${count(played)} of them ${played > 1 ? "have" : "has"} a small demo you can try.`;
@@ -189,12 +182,12 @@ ${colours}
 
 <main>
 <section id="work" data-tone="dark" data-part="work">
-${opener("Work", lead(site.work.lead, experience), experience.map(({ entry, id, own }) => ({ id, name: entry.company, about: own?.result ?? entry.role, note: entry.dates })), "work")}
+${opener("Work", lead(site.work.lead, experience), experience.map(({ entry, id, name, about }) => ({ id, name, about, note: entry.dates })), "work")}
 ${run(jobScene(experience[0].own), experience.map(job).join("\n"))}
 </section>
 
 <section id="projects" data-tone="light" data-part="projects">
-${opener("Projects", lead(site.projects.lead, projects) + play, projects.map(({ entry, id, own }) => ({ id, name: entry.name, about: own?.about ?? entry.description, note: (entry.stack ?? []).slice(0, 3).join(", ") })), "projects")}
+${opener("Projects", lead(site.projects.lead, projects) + play, projects.map(({ entry, id, name, about }) => ({ id, name, about, note: (entry.stack ?? []).slice(0, 3).join(", ") })), "projects")}
 ${run(projectScene(projects[0].entry), projects.map(project).join("\n\n"))}
 </section>
 
@@ -231,8 +224,8 @@ ${photos(site.photos)}
     <li><span>Phone</span> ${link(`tel:${contact.phone.replace(/\s/g, "")}`, contact.phone)}</li>
     <li><span>LinkedIn</span> ${link(contact.linkedin, short(contact.linkedin))}</li>
     <li><span>GitHub</span> ${link(contact.github, short(contact.github))}</li>
+    <li class="try"><span>Try this in your terminal</span> <div><code>${esc(ssh ? `ssh ${ssh}` : `curl -L ${short(site.url)}card.txt`)}</code> <button type="button">Copy</button></div></li>
   </ul>
-  ${ssh ? `<p>Prefer a terminal? <code>ssh ${esc(ssh)}</code></p>` : ""}
   <p class="credits">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Elevation: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
 </footer>
 <canvas id="dots" aria-hidden="true"></canvas>

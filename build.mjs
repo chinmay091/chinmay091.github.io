@@ -4,6 +4,7 @@
 // Wording that only the website needs is in content/site.json.
 // PROFILE=path/to/profile.json builds from a local copy instead.
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { card } from "./src/card.mjs";
 import { check } from "./src/check.mjs";
 import { page } from "./src/page.mjs";
 
@@ -31,4 +32,5 @@ await cp(new URL("public/", import.meta.url), dist, { recursive: true });
 await cp(new URL("src/style.css", import.meta.url), new URL("style.css", dist));
 await cp(new URL("src/js/", import.meta.url), new URL("js/", dist), { recursive: true });
 await writeFile(new URL("index.html", dist), page({ site, profile, treks }));
+await writeFile(new URL("card.txt", dist), card({ site, profile }));
 console.log(`Built dist/ with ${profile.projects.length} projects and ${site.photos.length} photos`);

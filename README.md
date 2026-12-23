@@ -47,6 +47,10 @@ The page does the rest: the lists, the slider, the counts ("Three roles so far")
 
 **A demo for a new project** is the one thing that takes code. Add its controls to `src/demos.mjs`, its colours to `src/js/palette.js` and a scene to `src/js/`, listed in `src/js/main.js`.
 
+## In a terminal
+
+`curl -L chinmay091.github.io/card.txt` prints the portfolio with a small planet. `src/card.mjs` writes it at every build from the same content, so it needs no care of its own. Contact shows the command. Once `meta.ssh_host` is set in `profile.json`, Contact shows `ssh <host>` instead.
+
 ## How the dots work
 
 `src/js/dots.js` moves and draws them. A scene only says where each dot should be; the engine flies them there, matches old places to new ones, and stops drawing once everything is still. Visitors who prefer less motion see the finished pictures, and without JavaScript the page is still complete text.

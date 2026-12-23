@@ -33,7 +33,7 @@ small { font-size: 14px; line-height: 1.45; }
 .skip:focus { top: 12px; }
 
 #dots { position: fixed; z-index: 3; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
-html:not(.live) :is(#dots, .rail, .rule, .demo, .note, .lock) { display: none; }
+html:not(.live) :is(#dots, .rail, .rule, .demo, .note, .lock, .try button) { display: none; }
 
 /* Controls */
 button, input { font: inherit; color: inherit; }
@@ -235,7 +235,10 @@ h1 { max-width: 7em; font-size: clamp(54px, min(8vw, 15vh), 128px); line-height:
 #contact li { display: grid; grid-template-columns: minmax(200px, 1fr) 3.2fr; column-gap: 28px; align-items: center; border-bottom: 1px solid var(--line); }
 #contact li span { font-size: 16px; font-weight: 400; color: var(--soft); }
 #contact li a { justify-self: start; padding-block: 13px 11px; }
-code { padding: 3px 9px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 12%, var(--ground)); font: 500 .92em ui-monospace, Consolas, monospace; }
+.try div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding-block: 12px; }
+.try code { padding: 9px 14px; border-radius: 8px; background: #0f1026; color: #ffe3c4; font: 500 16px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
+.try code::before { content: "$ "; color: #a9a4ff; }
+.try button { font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
 #contact > .credits { margin-top: auto; max-width: 120ch; font-size: 13px; line-height: 1.45; color: var(--soft); }
 html:not(.live) #contact ul { margin-bottom: 10vh; }
 
@@ -281,6 +284,8 @@ html:not(.live) #contact ul { margin-bottom: 10vh; }
   .step > .rule { margin-top: 30px; }
   #contact li { grid-template-columns: 82px 1fr; column-gap: 10px; }
   #contact li a { font-size: 17px; }
+  #contact .try { grid-template-columns: 1fr; padding-top: 12px; }
+  .try code { padding-inline: 11px; font-size: 13px; }
   #top > .note { font-size: 14px; }
 }
 @media (max-height: 520px) { .lock { display: none; } }

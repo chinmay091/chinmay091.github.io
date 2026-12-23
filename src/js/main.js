@@ -3,6 +3,7 @@ import { GROUNDS } from "./palette.js";
 import { calls, contact, hobbies, patterns, rule, tools, workflow } from "./scenes.js";
 import { hero } from "./planet.js";
 import { lock } from "./lock.js";
+import "./terminal.js";
 import viaggio from "./viaggio.js";
 import knowledge from "./knowledge-platform.js";
 import cloudvault from "./cloudvault.js";
