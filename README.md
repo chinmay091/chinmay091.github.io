@@ -1,108 +1,66 @@
-# chinmay@chinmay — Terminal Portfolio
+# chinmay091.github.io
 
-A static, **zero-build-step** portfolio for **Chinmay Shinde** (Backend Software Engineer).
-Plain HTML + CSS + vanilla ES6 JavaScript. No React, no Three.js, no bundler, no build step.
+My portfolio website. While it loads, a dot draws a circle, which tilts and becomes the ring of a planet made of 10,000 dots. As you scroll, the same dots become the picture for each job and a working demo for each project. Drag the ring on the right, or click a name beside it, to go to any section. The loading screen is part of `src/js/planet.js`. It plays once per visit, and any click, key or scroll skips it.
 
-The site **is** a terminal: an edge-to-edge, interactive `visitor@chinmay:~$` shell in a warm
-amber CRT theme (with `green` and `ice` phosphor themes via `theme <name>`), rendered live from
-**`data/portfolio.json`** — the single source of truth. 48 commands cover the full profile
-(experience, projects with ASCII architecture diagrams, skills, metrics, `git log` career
-timeline, `ask` keyword search) plus client-side developer utilities (`uuid`, `base64`, `hash`,
-`jwt`, `json`, `http`, `epoch`) and live lookups (`ip`, `dns`, `weather`, `define`, `ping`).
-
-## File map
+It is plain HTML, CSS and JavaScript that draws with WebGL directly. There is nothing to install.
 
 ```
-My_portfolio/
-├── index.html            # page shell (top bar, chips, scroll area, bottom bar)
-├── styles.css            # warm orange/amber CRT theme (+ green / ice themes)
-├── app.js                # terminal runtime — command registry drives help + Tab
-├── Chinmay_Shinde_Resume.pdf   # resume — served at /Chinmay_Shinde_Resume.pdf
-├── data/
-│   └── portfolio.json    # ★ ALL site content — edit this file
-├── card.txt              # 80-column ASCII business card (for curl)
-└── api/
-    └── projects.json     # compact project summary (for curl / API consumers)
+node build.mjs                           # writes the site to dist/
+python -m http.server 8000 -d dist       # then open http://localhost:8000
 ```
 
-## Editing your resume (the only file you ever touch)
+## Adding a job or a project
 
-Open `data/portfolio.json` and edit the values. Hard rules:
+No code changes are needed. Everything is in [`data/profile.json` of ssh-portfolio](https://github.com/chinmay091/ssh-portfolio/edit/main/data/profile.json), which both portfolios read.
 
-- **Keep it valid JSON** — no comments, no trailing commas, double quotes only.
-  Paste into https://jsonlint.com before committing if unsure.
-- **Strings** in double quotes. Long text (summaries, bullet points) is one string each.
-- **Lists** are JSON arrays: `experience`, `projects`, `skills`, `education`, `extracurriculars`, `metrics`.
-  To add a job/project, copy one object, change its fields, and keep the commas right.
+1. Copy the block of an existing job or project, paste it at the top of its list (latest first) and change the words. Mind the comma between two blocks.
+2. Commit it.
+3. Here, open **Actions → Deploy → Run workflow**. Without this step the website updates overnight.
 
-Field guide:
+| | Needed | Optional |
+| --- | --- | --- |
+| Job | `company`, `role`, `dates` | `location`, `points`, `stack` |
+| Project | `slug` (its short name: lowercase, `-` between words), `name`, `description` | `repo`, `live_url`, `stack`, `metrics`, `architecture` |
 
-| Key | What it controls |
+The page does the rest: the lists, the slider, the counts ("Three roles so far") and a picture made from its `stack`. If something is missing or mistyped, the build stops, names the entry, and the site that is online stays as it is.
+
+**Nicer words.** A new entry shows its facts from `profile.json`. For a headline, text and figures like the other entries have, add a block under its company or `slug` in `content/site.json`. With two jobs at one company, file the newer one under `"Company, Role"`.
+
+## Changing the rest
+
+| To change | Edit |
 | --- | --- |
-| `meta.site_url` | Base URL referenced in `card.txt` / static CLI files |
-| `profile` | Name, role, summary, location, `availability` (green status line), `resume` (path to the resume PDF used by the `resume` command), contact info |
-| `metrics` | The `metrics` command + `chinmay` highlights |
-| `experience[]` | `company`, `role`, `location`, `dates`, `points[]` — `exp` + `git log` commands |
-| `projects[]` | `slug` (lowercase, used by `project <slug>`), `name`, `description`, `repo` (GitHub URL, opens in a new tab), `stack[]`, `metrics[]`, `architecture[]` (one string per diagram line) |
-| `skills[]` | `group` + `items[]` — `skills` + `htop` table |
-| `education[]` / `extracurriculars[]` | `git log` timeline + `ask` search corpus |
+| Jobs, projects, skills, education, contact details | `data/profile.json` in [ssh-portfolio](https://github.com/chinmay091/ssh-portfolio). Both portfolios use it. |
+| Job and project summaries, which roles you want, chapter introductions, how skills are named, photos | `content/site.json` here |
 
-Everything updates automatically on the next page load — no JS/HTML changes, no redeploy
-beyond pushing the file.
+**Photos.** Put them in `public/photos/` and list them in `content/site.json`. The gallery appears once there is at least one:
 
-### Keeping the CLI files in sync (optional)
-
-`card.txt` and `api/projects.json` are static snapshots for people who `curl` the site
-from a real terminal. If you change contact details or metrics, mirror the same edits
-into those two files:
-
-```
-curl -s https://chinmay091.github.io/card.txt
-curl -s https://chinmay091.github.io/api/projects.json
-curl -s https://chinmay091.github.io/data/portfolio.json
+```json
+"photos": [
+  { "src": "photos/ratangad.jpg", "alt": "What the photo shows", "caption": "Ratangad", "width": 1600, "height": 1067 }
+]
 ```
 
-## Local preview
+**Résumé.** Put the PDF in `public/` and set `profile.resume` in `profile.json` to its address. The link appears by itself.
 
-Browsers block `fetch()` on `file://`, so serve the folder over HTTP:
+**Treks.** Add the name and position to `scripts/treks.py` and run it.
 
-```
-python -m http.server 8000
-# or: npx serve
-```
+**A demo for a new project** is the one thing that takes code. Add its controls to `src/demos.mjs`, its colours to `src/js/palette.js` and a scene to `src/js/`, listed in `src/js/main.js`.
 
-Open http://localhost:8000.
+## How the dots work
 
-## Deploy — GitHub Pages
+`src/js/dots.js` moves and draws them. A scene only says where each dot should be; the engine flies them there, matches old places to new ones, and stops drawing once everything is still. Visitors who prefer less motion see the finished pictures, and without JavaScript the page is still complete text.
 
-1. Create a repo named **`chinmay091.github.io`** (or any repo + Pages from a branch/folder).
-2. Push the contents of this folder to the repo root.
-3. In the repo: **Settings → Pages → Deploy from a branch → `main` / (root)**.
-4. Live at `https://chinmay091.github.io` within a minute or two.
+## Publishing
 
-No build settings, no framework — GitHub Pages serves it as-is.
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`, and once a day. If a build fails, the site that is already online stays.
 
-## Deploy — Vercel
+GitHub turns the daily run off after 60 days without a commit here, and sends an email about it. To bring it back, open **Actions → Deploy** and choose **Enable workflow**. **Run workflow** beside it publishes right away.
 
-1. Push this folder to a GitHub repo (any name).
-2. https://vercel.com → **Add New → Project** → import the repo.
-3. Vercel auto-detects **Framework: None** — leave it, and confirm:
-   - Build Command: *(empty)*
-   - Output Directory: *(empty / root)*
-4. Deploy. Done — same files, same behavior.
+## Where the data comes from
 
-## Command cheat sheet (48 total — type `help` in the terminal for the full grid)
+- `scripts/treks.py` works out the outline of each trek from Copernicus elevation data.
+- `scripts/places.py` collects the Mumbai places and coastline from OpenStreetMap.
+- The font is Anek Latin by Ek Type, under the licence in `public/fonts/OFL.txt`.
 
-```
-profile    whoami  chinmay  contact  resume  github  exp
-projects   project <slug>  skills  htop  metrics  git log [--full]  ask "<query>"
-utils      uuid  base64  hash  json  jwt  http  epoch  date  time
-           calendar  countdays  uppercase  lowercase  capitalize  reverse
-           sysinfo  uptime  history  theme <amber|green|ice>
-network    ip  dns  weather  define  ping
-fun        matrix  coin  dice  rps  timer  stopwatch  ascii  reset  shutdown  clear
-```
-
-Ergonomics: **Tab** autocomplete (auto-generated from the command registry) · **↑/↓** history ·
-**Ctrl+L** clear · **Ctrl+C** cancel timers/stopwatch/matrix · click anywhere in the terminal to
-focus the prompt · tap the quick-command chips above the prompt (mobile-friendly).
+Their output is in the repository, so the scripts only need running again to change the view or the area.

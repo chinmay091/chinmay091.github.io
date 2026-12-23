@@ -1,0 +1,160 @@
+{
+  "url": "https://chinmay091.github.io/",
+  "profile": "https://raw.githubusercontent.com/chinmay091/ssh-portfolio/main/data/profile.json",
+  "about": "I build event-driven systems, data pipelines and AI search, and I measure them.",
+  "open": "Open to Backend, AI/ML and Fullstack roles",
+  "work": {
+    "lead": "{count} roles so far, latest first.",
+    "jobs": {
+      "Prodyt": {
+        "scene": "workflow",
+        "result": "Built an engine that runs business workflows.",
+        "summary": "Each event moves a workflow one step on, and the same event is never acted on twice. Also built the service that keeps partner companies up to date."
+      },
+      "Lorien Finance": {
+        "scene": "calls",
+        "result": "Turned phone calls into customer records, automatically.",
+        "summary": "The pipeline reads the transcript of each call with a new lead, works out what the person wants, and updates their record."
+      },
+      "Prodigy Infotech": {
+        "scene": "patterns",
+        "result": "Built models that classify customer behavior.",
+        "summary": "Took machine learning models from raw data to documented results."
+      }
+    }
+  },
+  "skills": {
+    "lead": "I build backends in Python, Node.js and Go.",
+    "groups": {
+      "Languages": {
+        "title": "Languages",
+        "about": "What I write"
+      },
+      "Backend": {
+        "title": "Backend",
+        "about": "Servers and APIs"
+      },
+      "Data": {
+        "title": "Databases",
+        "about": "Storing and searching data"
+      },
+      "Cloud": {
+        "title": "Cloud",
+        "about": "Running it online"
+      },
+      "AI": {
+        "title": "AI",
+        "about": "Search and language models"
+      },
+      "Automation": {
+        "title": "Automation",
+        "about": "Workflows and browsers"
+      },
+      "Measuring": {
+        "title": "Monitoring",
+        "about": "Load tests and dashboards"
+      }
+    }
+  },
+  "projects": {
+    "lead": "{count} things I built.",
+    "each": {
+      "viaggio": {
+        "about": "Finds where to go next, near you and right now",
+        "title": "Where should I go next?",
+        "text": [
+          "Viaggio knows what is nearby, whether it will be open when you get there, and if the weather suits it.",
+          "Tap or point at the map to search from there. The index rules out most of the city first, so only the marked squares are read."
+        ],
+        "figures": [
+          [
+            "482,645",
+            "places loaded"
+          ],
+          [
+            "20 ms",
+            "or less for 95% of nearby searches, one at a time"
+          ],
+          [
+            "567",
+            "automated tests"
+          ]
+        ]
+      },
+      "knowledge-platform": {
+        "about": "Answers questions from a team’s own documents",
+        "title": "Answers that show their source",
+        "text": [
+          "Knowledge Platform lets a team ask questions about its own documents.",
+          "It searches twice, by words and by meaning, and merges the results. Then it checks the answer against the documents before you see it."
+        ],
+        "figures": [
+          [
+            "65,898",
+            "passages in the test"
+          ],
+          [
+            "68 ms",
+            "or less for 95% of searches, one at a time"
+          ]
+        ]
+      },
+      "cloudvault": {
+        "about": "Stores documents for many companies at once, and reads them",
+        "title": "The file skips the server",
+        "text": [
+          "CloudVault stores documents for many companies at once, each kept apart from the others.",
+          "The file goes straight to storage through a signed link, so uploads don’t slow the server down. A worker then reads it and saves what it finds, such as the pages, title and author of a PDF. You can search the words inside."
+        ],
+        "figures": [
+          [
+            "45 ms",
+            "or less for 95% of requests, with 20 users"
+          ],
+          [
+            "9",
+            "file types it can read"
+          ]
+        ]
+      },
+      "symlinks": {
+        "about": "Sorts files on Windows by your rules",
+        "title": "A folder that tidies itself",
+        "text": [
+          "Symlinks runs quietly on Windows and files things away by your rules.",
+          "The first rule that matches wins. A dry run shows what would move before anything does."
+        ],
+        "figures": [
+          [
+            "1.7×",
+            "as fast as a simple loop with the same safety checks"
+          ],
+          [
+            "13 MB",
+            "for the whole program"
+          ]
+        ]
+      },
+      "expenseease": {
+        "about": "Reads your spending and sets your budgets",
+        "title": "Why I dropped the AI model",
+        "text": [
+          "ExpenseEase reads your spending from bank messages and receipts, and sets your budgets.",
+          "An earlier version forecast them with a neural network. Testing showed it guessed almost the same amount for everyone, so I replaced it with a weighted average."
+        ],
+        "figures": [
+          [
+            "12",
+            "months of history, at most"
+          ],
+          [
+            "5 to 20%",
+            "headroom, more where spending varies"
+          ]
+        ]
+      }
+    }
+  },
+  "contact": "Have a role or a project in mind? Write to me.",
+  "photos": []
+}
